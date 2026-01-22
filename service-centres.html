@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Centers - WarrantyBaba</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" data-testid="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="home.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <span class="logo-icon">📋</span>
+                    <span class="logo-text">WarrantyBaba</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName" data-testid="user-name">User</span>
+                <button class="btn-logout" id="logoutBtn" data-testid="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <div class="page-header">
+            <a href="home.html" class="back-link" data-testid="back-link">
+                <span class="back-arrow">←</span> Back to Dashboard
+            </a>
+            <h1 class="page-title" data-testid="page-title">📍 Service Centers</h1>
+            <p class="page-subtitle" data-testid="page-subtitle">Find verified authorized service centers near you</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="service-filters" data-testid="service-filters">
+            <div class="search-box-large">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="serviceSearch" 
+                    placeholder="Search by brand, category, or location..." 
+                    data-testid="service-search-input"
+                >
+            </div>
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all" data-testid="category-all">All</button>
+                <button class="category-btn" data-category="Electronics" data-testid="category-electronics">📱 Electronics</button>
+                <button class="category-btn" data-category="Home Appliances" data-testid="category-appliances">🏠 Appliances</button>
+                <button class="category-btn" data-category="Automotive" data-testid="category-automotive">🚗 Automotive</button>
+            </div>
+        </div>
+
+        <!-- Service Centers List -->
+        <div id="serviceCentersList" class="service-centers-list" data-testid="service-centers-list">
+            <!-- Service centers will be loaded here -->
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        const serviceCenters = [
+            {
+                id: 1,
+                name: 'Samsung Authorized Service Center',
+                brand: 'Samsung',
+                category: 'Electronics',
+                address: '123, MG Road, Bangalore, Karnataka - 560001',
+                phone: '+91 80 1234 5678',
+                rating: 4.5,
+                reviews: 245,
+                distance: '2.3 km',
+                timings: 'Mon-Sat: 10:00 AM - 7:00 PM',
+                services: ['Mobile Phones', 'TVs', 'Refrigerators', 'Washing Machines']
+            },
+            {
+                id: 2,
+                name: 'LG Electronics Service',
+                brand: 'LG',
+                category: 'Home Appliances',
+                address: '456, Brigade Road, Bangalore, Karnataka - 560025',
+                phone: '+91 80 2345 6789',
+                rating: 4.3,
+                reviews: 189,
+                distance: '3.8 km',
+                timings: 'Mon-Sat: 9:00 AM - 6:00 PM',
+                services: ['Refrigerators', 'Washing Machines', 'Air Conditioners', 'TVs']
+            },
+            {
+                id: 3,
+                name: 'Apple Premium Service Provider',
+                brand: 'Apple',
+                category: 'Electronics',
+                address: '789, Koramangala, Bangalore, Karnataka - 560095',
+                phone: '+91 80 3456 7890',
+                rating: 4.8,
+                reviews: 567,
+                distance: '5.1 km',
+                timings: 'Mon-Sun: 10:00 AM - 8:00 PM',
+                services: ['iPhone', 'iPad', 'MacBook', 'Apple Watch']
+            },
+            {
+                id: 4,
+                name: 'Bosch Automotive Service',
+                brand: 'Bosch',
+                category: 'Automotive',
+                address: '321, Whitefield, Bangalore, Karnataka - 560066',
+                phone: '+91 80 4567 8901',
+                rating: 4.6,
+                reviews: 334,
+                distance: '7.5 km',
+                timings: 'Mon-Sat: 8:00 AM - 7:00 PM',
+                services: ['Car Batteries', 'Spark Plugs', 'Brake Systems', 'Filters']
+            },
+            {
+                id: 5,
+                name: 'Whirlpool Care Center',
+                brand: 'Whirlpool',
+                category: 'Home Appliances',
+                address: '654, Indiranagar, Bangalore, Karnataka - 560038',
+                phone: '+91 80 5678 9012',
+                rating: 4.2,
+                reviews: 156,
+                distance: '4.2 km',
+                timings: 'Mon-Sat: 9:30 AM - 6:30 PM',
+                services: ['Refrigerators', 'Washing Machines', 'Dishwashers', 'Microwaves']
+            },
+            {
+                id: 6,
+                name: 'Sony Service Center',
+                brand: 'Sony',
+                category: 'Electronics',
+                address: '987, Jayanagar, Bangalore, Karnataka - 560041',
+                phone: '+91 80 6789 0123',
+                rating: 4.4,
+                reviews: 289,
+                distance: '3.5 km',
+                timings: 'Mon-Sat: 10:00 AM - 7:00 PM',
+                services: ['TVs', 'Audio Systems', 'Cameras', 'Gaming Consoles']
+            }
+        ];
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadServiceCenters();
+            initializeFilters();
+        });
+
+        function initializeFilters() {
+            const searchInput = document.getElementById('serviceSearch');
+            const categoryButtons = document.querySelectorAll('.category-btn');
+
+            searchInput.addEventListener('input', function(e) {
+                searchQuery = e.target.value.toLowerCase();
+                loadServiceCenters();
+            });
+
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    loadServiceCenters();
+                });
+            });
+        }
+
+        function loadServiceCenters() {
+            let filtered = [...serviceCenters];
+
+            // Apply category filter
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(sc => sc.category === currentCategory);
+            }
+
+            // Apply search filter
+            if (searchQuery) {
+                filtered = filtered.filter(sc => 
+                    sc.name.toLowerCase().includes(searchQuery) ||
+                    sc.brand.toLowerCase().includes(searchQuery) ||
+                    sc.category.toLowerCase().includes(searchQuery) ||
+                    sc.address.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            const list = document.getElementById('serviceCentersList');
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-icon">📍</span>
+                        <h3>No service centers found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(center => `
+                <div class="service-center-card" data-testid="service-center-${center.id}">
+                    <div class="service-center-header">
+                        <div>
+                            <h3 class="service-center-name">${center.name}</h3>
+                            <p class="service-center-brand">${center.brand} • ${center.category}</p>
+                        </div>
+                        <div class="service-center-rating">
+                            <span class="rating-star">⭐</span>
+                            <span class="rating-value">${center.rating}</span>
+                            <span class="rating-count">(${center.reviews})</span>
+                        </div>
+                    </div>
+                    <div class="service-center-body">
+                        <div class="service-info-item">
+                            <span class="info-icon">📍</span>
+                            <span class="info-text">${center.address}</span>
+                        </div>
+                        <div class="service-info-item">
+                            <span class="info-icon">📞</span>
+                            <a href="tel:${center.phone}" class="info-link">${center.phone}</a>
+                        </div>
+                        <div class="service-info-item">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-text">${center.timings}</span>
+                        </div>
+                        <div class="service-info-item">
+                            <span class="info-icon">🛣️</span>
+                            <span class="info-text">${center.distance} away</span>
+                        </div>
+                    </div>
+                    <div class="service-services">
+                        <strong>Services:</strong>
+                        <div class="service-tags">
+                            ${center.services.map(service => `<span class="service-tag">${service}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="service-center-actions">
+                        <button class="btn btn-outline btn-sm" onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(center.address)}', '_blank')" data-testid="directions-btn-${center.id}">
+                            <span>🧭Get Directions</span>
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="bookService(${center.id})" data-testid="book-btn-${center.id}">
+                            <span>Book Appointment</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function bookService(centerId) {
+            const center = serviceCenters.find(sc => sc.id === centerId);
+            if (center) {
+                showNotification('Booking', `Redirecting to ${center.name} booking page...`, 'success');
+                // In a real app, this would open a booking form or redirect to external booking
+                setTimeout(() => {
+                    alert(`To book an appointment at ${center.name}, please call ${center.phone}`);
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

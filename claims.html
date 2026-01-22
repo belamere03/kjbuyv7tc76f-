@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims & Repairs - WarrantyBaba</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;909&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" data-testid="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="home.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <span class="logo-icon">📋</span>
+                    <span class="logo-text">WarrantyBaba</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName" data-testid="user-name">User</span>
+                <button class="btn-logout" id="logoutBtn" data-testid="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <div class="page-header">
+            <a href="home.html" class="back-link" data-testid="back-link">
+                <span class="back-arrow">←</span> Back to Dashboard
+            </a>
+            <h1 class="page-title" data-testid="page-title">🔧 Claims & Repairs</h1>
+            <p class="page-subtitle" data-testid="page-subtitle">Start and track your warranty claims</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="claims-actions" data-testid="claims-actions">
+            <button class="btn btn-primary" id="newClaimBtn" data-testid="new-claim-btn">
+                <span>+ Start New Claim</span>
+            </button>
+        </div>
+
+        <!-- Claims List -->
+        <div class="claims-section">
+            <h2 class="section-title">Your Claims</h2>
+            <div id="claimsList" class="claims-list" data-testid="claims-list">
+                <!-- Claims will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Claim Modal -->
+    <div id="claimModal" class="modal" style="display: none;" data-testid="claim-modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="modalClose" data-testid="modal-close">×</button>
+            <div class="modal-body">
+                <div class="claim-form-container">
+                    <h2 class="form-title">Start New Warranty Claim</h2>
+                    <div class="claim-progress" id="claimProgress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Select Product</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Issue Details</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Upload Photos</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Service Center</div>
+                        </div>
+                    </div>
+
+                    <form id="claimForm" data-testid="claim-form">
+                        <!-- Step 1: Select Product -->
+                        <div class="claim-step" id="step1" data-testid="claim-step-1">
+                            <h3>Step 1: Select Product</h3>
+                            <p class="step-description">Choose the product you want to claim warranty for</p>
+                            <div id="productsList" class="products-select-list">
+                                <!-- Products will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Issue Details -->
+                        <div class="claim-step" id="step2" style="display: none;" data-testid="claim-step-2">
+                            <h3>Step 2: Describe the Issue</h3>
+                            <p class="step-description">Tell us what's wrong with your product</p>
+                            <div class="form-group">
+                                <label for="issueType">Issue Type *</label>
+                                <select id="issueType" required data-testid="issue-type-select">
+                                    <option value="">Select issue type</option>
+                                    <option value="Not Working">Not Working</option>
+                                    <option value="Physical Damage">Physical Damage</option>
+                                    <option value="Software Issue">Software Issue</option>
+                                    <option value="Battery Problem">Battery Problem</option>
+                                    <option value="Display Issue">Display Issue</option>
+                                    <option value="Sound Problem">Sound Problem</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="issueDescription">Detailed Description *</label>
+                                <textarea 
+                                    id="issueDescription" 
+                                    rows="5" 
+                                    placeholder="Please describe the issue in detail..."
+                                    required
+                                    data-testid="issue-description-textarea"
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Upload Photos -->
+                        <div class="claim-step" id="step3" style="display: none;" data-testid="claim-step-3">
+                            <h3>Step 3: Upload Photos</h3>
+                            <p class="step-description">Upload photos of the issue and original invoice</p>
+                            <div class="upload-grid">
+                                <div class="upload-box" data-testid="upload-box-1">
+                                    <input type="file" id="photoInput1" accept="image/*" style="display: none;">
+                                    <div class="upload-box-content" id="uploadContent1">
+                                        <span class="upload-icon">📷</span>
+                                        <p>Issue Photo 1</p>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('photoInput1').click()">Upload</button>
+                                    </div>
+                                    <div class="upload-box-preview" id="preview1" style="display: none;">
+                                        <img id="previewImg1" alt="Preview">
+                                        <button type="button" class="btn-remove-small" onclick="removePhoto(1)">×</button>
+                                    </div>
+                                </div>
+                                <div class="upload-box" data-testid="upload-box-2">
+                                    <input type="file" id="photoInput2" accept="image/*" style="display: none;">
+                                    <div class="upload-box-content" id="uploadContent2">
+                                        <span class="upload-icon">📷</span>
+                                        <p>Issue Photo 2</p>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('photoInput2').click()">Upload</button>
+                                    </div>
+                                    <div class="upload-box-preview" id="preview2" style="display: none;">
+                                        <img id="previewImg2" alt="Preview">
+                                        <button type="button" class="btn-remove-small" onclick="removePhoto(2)">×</button>
+                                    </div>
+                                </div>
+                                <div class="upload-box" data-testid="upload-box-3">
+                                    <input type="file" id="photoInput3" accept="image/*" style="display: none;">
+                                    <div class="upload-box-content" id="uploadContent3">
+                                        <span class="upload-icon">📄</span>
+                                        <p>Invoice Copy</p>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('photoInput3').click()">Upload</button>
+                                    </div>
+                                    <div class="upload-box-preview" id="preview3" style="display: none;">
+                                        <img id="previewImg3" alt="Preview">
+                                        <button type="button" class="btn-remove-small" onclick="removePhoto(3)">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Service Center -->
+                        <div class="claim-step" id="step4" style="display: none;" data-testid="claim-step-4">
+                            <h3>Step 4: Choose Service Center</h3>
+                            <p class="step-description">Select your preferred service center</p>
+                            <div id="serviceCentersList" class="service-centers-select">
+                                <!-- Service centers will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="claim-form-actions">
+                            <button type="button" class="btn btn-outline" id="prevBtn" style="display: none;" data-testid="prev-btn">Previous</button>
+                            <button type="button" class="btn btn-primary" id="nextBtn" data-testid="next-btn">Next</button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;" data-testid="submit-claim-btn">Submit Claim</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="claims.js"></script>
+</body>
+</html>

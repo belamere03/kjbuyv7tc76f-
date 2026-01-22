@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Warranty - WarrantyBaba</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" data-testid="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="home.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <span class="logo-icon">📋</span>
+                    <span class="logo-text">WarrantyBaba</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName" data-testid="user-name">User</span>
+                <button class="btn-logout" id="logoutBtn" data-testid="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <div class="page-header">
+            <a href="home.html" class="back-link" data-testid="back-link">
+                <span class="back-arrow">←</span> Back to Dashboard
+            </a>
+            <h1 class="page-title" data-testid="page-title">📷 Scan Warranty</h1>
+            <p class="page-subtitle" data-testid="page-subtitle">Upload your receipt and save warranty details</p>
+        </div>
+
+        <div class="scan-container">
+            <!-- Upload Section -->
+            <div class="upload-section" data-testid="upload-section">
+                <h2 class="section-title">1. Upload Receipt</h2>
+                <div class="upload-area" id="uploadArea" data-testid="upload-area">
+                    <input type="file" id="receiptInput" accept="image/*" style="display: none;">
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon">📷</div>
+                        <h3>Drop your receipt here</h3>
+                        <p>or click to browse files</p>
+                        <button type="button" class="btn btn-secondary" id="browseBtn" data-testid="browse-btn">Browse Files</button>
+                    </div>
+                    <div class="upload-preview" id="uploadPreview" style="display: none;">
+                        <img id="previewImage" alt="Receipt preview">
+                        <button type="button" class="btn-remove" id="removeBtn" data-testid="remove-btn">×</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <form id="warrantyForm" class="warranty-form" data-testid="warranty-form">
+                <h2 class="section-title">2. Enter Warranty Details</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input 
+                            type="text" 
+                            id="productName" 
+                            placeholder="e.g., Samsung Galaxy S23" 
+                            required
+                            data-testid="product-name-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required data-testid="category-select">
+                            <option value="">Select category</option>
+                            <option value="Electronics">📱 Electronics</option>
+                            <option value="Home Appliances">🏠 Home Appliances</option>
+                            <option value="Kitchen">🍳 Kitchen</option>
+                            <option value="Furniture">🛋️ Furniture</option>
+                            <option value="Automotive">🚗 Automotive</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <input 
+                            type="text" 
+                            id="brand" 
+                            placeholder="e.g., Samsung" 
+                            data-testid="brand-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelNumber">Model Number</label>
+                        <input 
+                            type="text" 
+                            id="modelNumber" 
+                            placeholder="e.g., SM-S911B" 
+                            data-testid="model-input"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="purchaseDate">Purchase Date *</label>
+                        <input 
+                            type="date" 
+                            id="purchaseDate" 
+                            required
+                            data-testid="purchase-date-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="warrantyPeriod">Warranty Period (Months) *</label>
+                        <input 
+                            type="number" 
+                            id="warrantyPeriod" 
+                            placeholder="12" 
+                            min="1"
+                            max="120"
+                            required
+                            data-testid="warranty-period-input"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date *</label>
+                    <input 
+                        type="date" 
+                        id="expiryDate" 
+                        required
+                        readonly
+                        data-testid="expiry-date-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="serialNumber">Serial Number</label>
+                    <input 
+                        type="text" 
+                        id="serialNumber" 
+                        placeholder="e.g., SN123456789" 
+                        data-testid="serial-number-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="purchasePrice">Purchase Price (₹)</label>
+                    <input 
+                        type="number" 
+                        id="purchasePrice" 
+                        placeholder="e.g., 79999" 
+                        min="0"
+                        step="0.01"
+                        data-testid="purchase-price-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea 
+                        id="notes" 
+                        rows="3" 
+                        placeholder="Any additional information about the product or warranty..."
+                        data-testid="notes-textarea"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.location.href='home.html'" data-testid="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-testid="save-warranty-btn">
+                        <span>Save Warranty</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initializeScanPage();
+        });
+
+        function initializeScanPage() {
+            const uploadArea = document.getElementById('uploadArea');
+            const receiptInput = document.getElementById('receiptInput');
+            const browseBtn = document.getElementById('browseBtn');
+            const uploadContent = document.getElementById('uploadContent');
+            const uploadPreview = document.getElementById('uploadPreview');
+            const previewImage = document.getElementById('previewImage');
+            const removeBtn = document.getElementById('removeBtn');
+            const warrantyForm = document.getElementById('warrantyForm');
+            const purchaseDateInput = document.getElementById('purchaseDate');
+            const warrantyPeriodInput = document.getElementById('warrantyPeriod');
+            const expiryDateInput = document.getElementById('expiryDate');
+
+            let uploadedImage = null;
+
+            // Set max date for purchase date to today
+            const today = new Date().toISOString().split('T')[0];
+            purchaseDateInput.setAttribute('max', today);
+
+            // Upload area click
+            uploadArea.addEventListener('click', function(e) {
+                if (e.target !== removeBtn && !removeBtn.contains(e.target)) {
+                    receiptInput.click();
+                }
+            });
+
+            browseBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                receiptInput.click();
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            });
+
+            // File input change
+            receiptInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // Remove image
+            removeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                uploadedImage = null;
+                receiptInput.value = '';
+                uploadContent.style.display = 'flex';
+                uploadPreview.style.display = 'none';
+                previewImage.src = '';
+            });
+
+            function handleFile(file) {
+                if (!file.type.startsWith('image/')) {
+                    showNotification('Error', 'Please upload an image file', 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImage = e.target.result;
+                    previewImage.src = uploadedImage;
+                    uploadContent.style.display = 'none';
+                    uploadPreview.style.display = 'flex';
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Auto-calculate expiry date
+            function calculateExpiryDate() {
+                const purchaseDate = purchaseDateInput.value;
+                const warrantyPeriod = parseInt(warrantyPeriodInput.value);
+
+                if (purchaseDate && warrantyPeriod) {
+                    const purchase = new Date(purchaseDate);
+                    purchase.setMonth(purchase.getMonth() + warrantyPeriod);
+                    expiryDateInput.value = purchase.toISOString().split('T')[0];
+                }
+            }
+
+            purchaseDateInput.addEventListener('change', calculateExpiryDate);
+            warrantyPeriodInput.addEventListener('input', calculateExpiryDate);
+
+            // Form submission
+            warrantyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (!uploadedImage) {
+                    showNotification('Error', 'Please upload a receipt image', 'error');
+                    return;
+                }
+
+                const currentUser = getCurrentUser();
+                const warrantyData = {
+                    userId: currentUser.id,
+                    productName: document.getElementById('productName').value,
+                    category: document.getElementById('category').value,
+                    brand: document.getElementById('brand').value || '',
+                    modelNumber: document.getElementById('modelNumber').value || '',
+                    purchaseDate: document.getElementById('purchaseDate').value,
+                    warrantyPeriod: parseInt(document.getElementById('warrantyPeriod').value),
+                    expiryDate: document.getElementById('expiryDate').value,
+                    serialNumber: document.getElementById('serialNumber').value || '',
+                    purchasePrice: parseFloat(document.getElementById('purchasePrice').value) || 0,
+                    notes: document.getElementById('notes').value || '',
+                    receiptImage: uploadedImage,
+                    status: 'active',
+                    createdAt: new Date().toISOString()
+                };
+
+                addWarranty(warrantyData);
+                showNotification('Success', 'Warranty saved successfully!', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'warranties.html';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>

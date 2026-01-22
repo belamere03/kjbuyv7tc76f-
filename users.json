@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Demo User",
+    "email": "demo@warrantybaba.com",
+    "password": "$2a$10$pszFMJ2vikUFlsWrLDuTkO2OWDKvxzUf0AaRmM4nxvJKqahz/piFW",
+    "createdAt": "2026-01-17T17:12:57.301Z"
+  },
+  {
+    "id": 2,
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "$2a$10$8HyRPh5yM9sLYfBuXBoLd.xkmFiff4nutRMt7.FhO5jmukhc3PeMK",
+    "createdAt": "2026-01-17T17:29:15.990Z"
+  },
+  {
+    "id": 3,
+    "name": "Test User 2",
+    "email": "test2@example.com",
+    "password": "$2a$10$8mKHxSCOmcoTrG5t1x995O0msoPuNvZABVQPPnV.qhitG7pXYAVrG",
+    "createdAt": "2026-01-17T17:35:29.684Z"
+  },
+  {
+    "id": 4,
+    "name": "gylulyhe@denipl.net",
+    "email": "gylulyhe@denipl.net",
+    "password": "$2b$10$f/yI3kTckQ.JcurTsn812O1QFWu8w8SKMuG1tL0EMwED15TST7bXu",
+    "createdAt": "2026-01-18T09:14:18.986Z"
+  }
+]

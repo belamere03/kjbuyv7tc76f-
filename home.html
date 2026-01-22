@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarrantyBaba - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" data-testid="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">📋</span>
+                <span class="logo-text">WarrantyBaba</span>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName" data-testid="user-name">User</span>
+                <button class="btn-logout" id="logoutBtn" data-testid="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title" data-testid="dashboard-title">Welcome to Your Warranty Dashboard</h1>
+            <p class="dashboard-subtitle" data-testid="dashboard-subtitle">Manage all your warranties in one place</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview" data-testid="stats-overview">
+            <div class="stat-card" data-testid="stat-active">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="activeWarranties">0</div>
+                    <div class="stat-label">Active Warranties</div>
+                </div>
+            </div>
+            <div class="stat-card" data-testid="stat-expiring">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="expiringSoon">0</div>
+                    <div class="stat-label">Expiring Soon</div>
+                </div>
+            </div>
+            <div class="stat-card" data-testid="stat-claims">
+                <div class="stat-icon">🔧</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="activeClaims">0</div>
+                    <div class="stat-label">Active Claims</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Feature Cards Grid -->
+        <div class="feature-grid" data-testid="feature-grid">
+            <!-- Scan Warranty Card -->
+            <a href="scan.html" class="feature-card card-scan" data-testid="feature-scan">
+                <div class="feature-icon-wrapper">
+                    <div class="feature-icon">📷</div>
+                </div>
+                <h3 class="feature-title">Scan Warranty</h3>
+                <p class="feature-description">Upload and save your warranty receipts</p>
+                <div class="feature-arrow">→</div>
+            </a>
+
+            <!-- My Warranties Card -->
+            <a href="warranties.html" class="feature-card card-warranties" data-testid="feature-warranties">
+                <div class="feature-icon-wrapper">
+                    <div class="feature-icon">📋</div>
+                </div>
+                <h3 class="feature-title">My Warranties</h3>
+                <p class="feature-description">View and manage all saved warranties</p>
+                <div class="feature-arrow">→</div>
+            </a>
+
+            <!-- Service Centers Card -->
+            <a href="service-centers.html" class="feature-card card-service" data-testid="feature-service">
+                <div class="feature-icon-wrapper">
+                    <div class="feature-icon">📍</div>
+                </div>
+                <h3 class="feature-title">Service Centers</h3>
+                <p class="feature-description">Find verified service centers nearby</p>
+                <div class="feature-arrow">→</div>
+            </a>
+
+            <!-- Claims/Repairs Card -->
+            <a href="claims.html" class="feature-card card-claims" data-testid="feature-claims">
+                <div class="feature-icon-wrapper">
+                    <div class="feature-icon">🔧</div>
+                </div>
+                <h3 class="feature-title">Claims / Repairs</h3>
+                <p class="feature-description">Start and track warranty claims</p>
+                <div class="feature-arrow">→</div>
+            </a>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity" data-testid="recent-activity">
+            <h2 class="section-title">Recent Activity</h2>
+            <div id="recentActivityList" class="activity-list">
+                <div class="empty-state">
+                    <span class="empty-icon">📭</span>
+                    <p>No recent activity yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Load dashboard stats
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadDashboardStats();
+            loadRecentActivity();
+        });
+
+        function loadDashboardStats() {
+            const currentUser = getCurrentUser();
+            const warranties = getWarrantiesByUser(currentUser.id);
+            const claims = getClaimsByUser(currentUser.id);
+
+            // Count active warranties
+            const activeWarranties = warranties.filter(w => w.status === 'active').length;
+            document.getElementById('activeWarranties').textContent = activeWarranties;
+
+            // Count expiring soon (within 30 days)
+            const today = new Date();
+            const thirtyDaysFromNow = new Date(today.getTime() + (30 * 24 * 60 * 60 * 1000));
+            const expiringSoon = warranties.filter(w => {
+                const expiryDate = new Date(w.expiryDate);
+                return w.status === 'active' && expiryDate <= thirtyDaysFromNow && expiryDate >= today;
+            }).length;
+            document.getElementById('expiringSoon').textContent = expiringSoon;
+
+            // Count active claims
+            const activeClaims = claims.filter(c => c.status !== 'completed').length;
+            document.getElementById('activeClaims').textContent = activeClaims;
+
+            // Display user name
+            document.getElementById('userName').textContent = currentUser.name;
+        }
+
+        function loadRecentActivity() {
+            const currentUser = getCurrentUser();
+            const warranties = getWarrantiesByUser(currentUser.id);
+            const claims = getClaimsByUser(currentUser.id);
+            
+            const activityList = document.getElementById('recentActivityList');
+            
+            if (warranties.length === 0 && claims.length === 0) {
+                return; // Keep empty state
+            }
+
+            // Combine and sort activities
+            const activities = [];
+            
+            warranties.forEach(w => {
+                activities.push({
+                    type: 'warranty',
+                    date: w.createdAt || w.purchaseDate,
+                    text: `Added warranty: ${w.productName}`,
+                    icon: '📋'
+                });
+            });
+            
+            claims.forEach(c => {
+                const warranty = warranties.find(w => w.id === c.warrantyId);
+                activities.push({
+                    type: 'claim',
+                    date: c.updatedAt || c.createdAt,
+                    text: `Claim ${c.status}: ${warranty ? warranty.productName : 'Product'}`,
+                    icon: '🔧'
+                });
+            });
+
+            // Sort by date (most recent first)
+            activities.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // Display only last 5 activities
+            activityList.innerHTML = activities.slice(0, 5).map(activity => `
+                <div class="activity-item">
+                    <span class="activity-icon">${activity.icon}</span>
+                    <div class="activity-content">
+                        <p class="activity-text">${activity.text}</p>
+                        <span class="activity-date">${formatDate(activity.date)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString();
+        }
+    </script>
+</body>
+</html>

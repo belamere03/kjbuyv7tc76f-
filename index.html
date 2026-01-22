@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarrantyBaba - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-decoration auth-decoration-1"></div>
+        <div class="auth-decoration auth-decoration-2"></div>
+        
+        <div class="auth-card" data-testid="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">📋</span>
+                    <span class="logo-text">WarrantyBaba</span>
+                </div>
+                <p class="auth-tagline">Never lose a warranty again</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form" data-testid="login-form">
+                <h2 class="form-title">Welcome Back</h2>
+                <p class="form-subtitle">Sign in to manage your warranties</p>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="your@email.com" 
+                        required
+                        data-testid="login-email-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        placeholder="Enter your password" 
+                        required
+                        data-testid="login-password-input"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" data-testid="login-submit-btn">
+                    <span>Sign In</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <p class="form-footer">
+                    Don't have an account? 
+                    <a href="#" id="showRegister" data-testid="show-register-link">Create Account</a>
+                </p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none;" data-testid="register-form">
+                <h2 class="form-title">Create Account</h2>
+                <p class="form-subtitle">Start managing your warranties today</p>
+                
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        placeholder="John Doe" 
+                        required
+                        data-testid="register-name-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        placeholder="your@email.com" 
+                        required
+                        data-testid="register-email-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        placeholder="Create a password" 
+                        required
+                        minlength="6"
+                        data-testid="register-password-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="registerConfirmPassword" 
+                        placeholder="Confirm your password" 
+                        required
+                        minlength="6"
+                        data-testid="register-confirm-password-input"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" data-testid="register-submit-btn">
+                    <span>Create Account</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <p class="form-footer">
+                    Already have an account? 
+                    <a href="#" id="showLogin" data-testid="show-login-link">Sign In</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Demo Account Info -->
+        <div class="demo-info" data-testid="demo-info">
+            <p class="demo-text">🎉 <strong>Demo Account:</strong> email: <code>demo@warrantybaba.com</code> | password: <code>demo123</code></p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
